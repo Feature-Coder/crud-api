@@ -1,19 +1,10 @@
-import Fastify from "fastify";
 import "dotenv/config";
-import { productRoutes } from "./routes/product.routes";
-
-const server = Fastify({
-	logger: true,
-});
+import { buildApp } from "./app.js";
 
 const PORT = Number(process.env.PORT) || 4000;
 const HOST = process.env.HOST || "0.0.0.0";
 
-server.register(productRoutes, { prefix: "/api/products" });
-
-server.get("/", async () => {
-	return { status: "OK", version: "1.0.0" };
-});
+const server = buildApp({ logger: true });
 
 const start = async () => {
 	try {

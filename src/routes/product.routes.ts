@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { productController } from "../controllers/product.controller";
+import { productController } from "../controllers/product.controller.js";
 
 export async function productRoutes(fastify: FastifyInstance) {
 	fastify.get("/", productController.getAll);
