@@ -7,7 +7,7 @@ import { productDb } from "./database/product.db.js";
 dotenv.config();
 
 const PORT = Number(process.env.PORT) || 4000;
-const numCPUs = cpus().length;
+const numCPUs = Math.max(1, cpus().length - 1);
 
 if (cluster.isPrimary) {
 	const workerPorts: number[] = [];
@@ -33,6 +33,11 @@ if (cluster.isPrimary) {
 
 	const server = http.createServer((req, res) => {
 		const targetPort = workerPorts[currentWorker];
+		
+		console.log(
+			`[LB] 🔀 Forwarding ${req.method} ${req.url} to Worker on port ${targetPort}`,
+		);
+		
 		currentWorker = (currentWorker + 1) % workerPorts.length;
 
 		const options = {
