@@ -5,7 +5,7 @@ import { validate } from "../utils/validate.js";
 
 export const productController = {
 	getAll: async (_request: FastifyRequest, reply: FastifyReply) => {
-		const products = productService.getAllProducts();
+		const products = await productService.getAllProducts();
 		return reply.send(products);
 	},
 
@@ -13,7 +13,7 @@ export const productController = {
 		const { id } = request.params as { id: string };
 		if (!validate(ProductIdSchema, id, reply)) return;
 
-		const product = productService.getProductById(id);
+		const product = await productService.getProductById(id);
 		if (!product)
 			return reply.status(404).send({ message: "Product not found" });
 
@@ -24,7 +24,7 @@ export const productController = {
 		const data = validate(ProductSchema, request.body, reply);
 		if (!data) return;
 
-		const product = productService.createProduct(data);
+		const product = await productService.createProduct(data);
 		return reply.status(201).send(product);
 	},
 
@@ -35,7 +35,7 @@ export const productController = {
 		const data = validate(ProductSchema, request.body, reply);
 		if (!data) return;
 
-		const updated = productService.updateProduct(id, data);
+		const updated = await productService.updateProduct(id, data);
 		if (!updated)
 			return reply.status(404).send({ message: "Product not found" });
 
@@ -46,7 +46,7 @@ export const productController = {
 		const { id } = request.params as { id: string };
 		if (!validate(ProductIdSchema, id, reply)) return;
 
-		const isDeleted = productService.deleteProduct(id);
+		const isDeleted = await productService.deleteProduct(id);
 		if (!isDeleted)
 			return reply.status(404).send({ message: "Product not found" });
 
