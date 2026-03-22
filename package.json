@@ -4,14 +4,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "start:dev": "tsx watch src/index.ts",
+    "start:prod": "npm run build && node dist/index.js",
+    "build": "tsc",
+    "test": "vitest",
     "lint": "biome check ./src",
     "lint:fix": "biome check --write ./src"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "dotenv": "^17.3.1",
     "fastify": "^5.8.2",
@@ -24,6 +27,7 @@
     "@types/uuid": "^10.0.0",
     "nodemon": "^3.1.14",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
   }
 }
