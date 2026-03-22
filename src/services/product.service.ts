@@ -6,23 +6,26 @@ import type {
 } from "../schemas/product.schema.js";
 
 export const productService = {
-	getAllProducts: (): Product[] => {
-		return productDb.findAll();
+	getAllProducts: async (): Promise<Product[]> => {
+		return await productDb.findAll();
 	},
 
-	getProductById: (id: ProductId): Product | undefined => {
-		return productDb.findById(id);
+	getProductById: async (id: ProductId): Promise<Product | undefined> => {
+		return await productDb.findById(id);
 	},
 
-	createProduct: (data: CreateProductDto): Product => {
-		return productDb.create(data);
+	createProduct: async (data: CreateProductDto): Promise<Product> => {
+		return await productDb.create(data);
 	},
 
-	updateProduct: (id: ProductId, data: CreateProductDto): Product | null => {
-		return productDb.update(id, data);
+	updateProduct: async (
+		id: ProductId,
+		data: CreateProductDto,
+	): Promise<Product | null> => {
+		return await productDb.update(id, data);
 	},
 
-	deleteProduct: (id: ProductId): boolean => {
-		return productDb.delete(id);
+	deleteProduct: async (id: ProductId): Promise<boolean> => {
+		return await productDb.delete(id);
 	},
 };
